@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 THE WORLD MACHINE — Repository Scanner
-Fetches all public repos from GitHub API and regenerates the
-PROJECTS section in README.md with github-readme-stats pin cards.
+Fetches all public repos and regenerates the PROJECTS section
+in README.md as organized TWM-style file-explorer tables,
+grouped by primary language module.
 
 Keeps the TWM visual theme: dark palette #08050D / #6940A7 / #BE91FF.
 """
@@ -14,59 +15,136 @@ import sys
 import urllib.request
 
 USERNAME = "PabloTrujilloArtunduaga"
-PROFILE_REPO = USERNAME  # Skip the profile repo itself
-API_URL = f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=updated&type=public"
-
-# TWM theme params for github-readme-stats
-CARD_PARAMS = "&".join([
-    f"username={USERNAME}",
-    "bg_color=08050D",
-    "border_color=6940A7",
-    "title_color=BE91FF",
-    "text_color=E8DDF7",
-    "icon_color=9B64F6",
-])
+PROFILE_REPO = USERNAME
+API_URL = (
+    f"https://api.github.com/users/{USERNAME}/repos"
+    f"?per_page=100&sort=updated&type=public"
+)
 
 START_MARKER = "<!-- AUTO-REPOS-START -->"
-END_MARKER = "<!-- AUTO-REPOS-END -->"
+END_MARKER   = "<!-- AUTO-REPOS-END -->"
+
+# Language → module name + badge color + logo
+LANG_MAP = {
+    "Java":        ("JAVA",   "6940A7", "openjdk",    "BE91FF"),
+    "Python":      ("PYTHON", "9B64F6", "python",     "E8DDF7"),
+    "JavaScript":  ("WEB / JS / TS", "BE91FF", "javascript", "08050D"),
+    "TypeScript":  ("WEB / JS / TS", "BE91FF", "typescript", "08050D"),
+    "HTML":        ("WEB / JS / TS", "BE91FF", "html5",      "08050D"),
+    "CSS":         ("WEB / JS / TS", "BE91FF", "css3",       "08050D"),
+    "C#":          ("C%23",   "8751D8", "csharp",     "E8DDF7"),
+    "Go":          ("GO",     "00ADD8", "go",         "FFFFFF"),
+}
+
+MODULE_ORDER = [
+    "JAVA", "PYTHON", "WEB / JS / TS", "C%23", "GO", "OTHER"
+]
+
+BADGE_BASE = "https://img.shields.io/badge"
+FOLDER_ICON = "./assets/twm/icons/folder.png"
+FOLDER_DOCS_ICON = "./assets/twm/icons/folder-docs.png"
+VIEW_BADGE = f"{BADGE_BASE}/view-6940A7?style=flat-square&labelColor=08050D"
 
 
 def fetch_repos():
-    """Fetch all public repos from GitHub API."""
     req = urllib.request.Request(API_URL)
     req.add_header("Accept", "application/vnd.github.v3+json")
-
-    # Use GITHUB_TOKEN if available (avoids rate limits in Actions)
     token = os.environ.get("GITHUB_TOKEN")
     if token:
         req.add_header("Authorization", f"token {token}")
-
     with urllib.request.urlopen(req) as resp:
         data = json.loads(resp.read().decode())
-
-    # Sort: own repos first (non-fork), then forks, each group by updated_at desc
-    own = [r for r in data if r["name"] != PROFILE_REPO and not r.get("fork")]
+    own   = [r for r in data if r["name"] != PROFILE_REPO and not r.get("fork")]
     forks = [r for r in data if r["name"] != PROFILE_REPO and r.get("fork")]
+    return own, forks
 
-    return own + forks
 
-
-def build_card(repo_name):
-    """Build a single github-readme-stats pin card HTML."""
+def module_badge(label, color, logo, logo_color):
+    encoded = label.replace(" ", "_").replace("/", "%2F")
     return (
-        f'<a href="https://github.com/{USERNAME}/{repo_name}">\n'
-        f'  <img src="https://github-readme-stats.vercel.app/api/pin/'
-        f'?{CARD_PARAMS}&repo={repo_name}" />\n'
-        f'</a>'
+        f'<img src="{BADGE_BASE}/◆_MODULE-{encoded}-{color}'
+        f'?style=flat-square&labelColor=08050D'
+        f'&logo={logo}&logoColor={logo_color}" />'
     )
 
 
-def build_section(repos):
-    """Build the full PROJECTS cards section."""
+def repo_row(repo, is_fork=False):
+    name = repo["name"]
+    desc = (repo.get("description") or "No description provided").strip()[:90]
+    url  = f"https://github.com/{USERNAME}/{name}"
+    icon = FOLDER_DOCS_ICON if is_fork else FOLDER_ICON
+    return "\n".join([
+        "<tr>",
+        f'  <td align="center"><img src="{icon}" width="20"/></td>',
+        f'  <td><b>{name}</b></td>',
+        f'  <td><sub>{desc}</sub></td>',
+        f'  <td align="center"><a href="{url}"><img src="{VIEW_BADGE}" /></a></td>',
+        "</tr>",
+    ])
+
+
+def module_table(label, color, logo, logo_color, repos, is_fork=False):
+    rows = "\n".join(repo_row(r, is_fork) for r in repos)
+    badge = module_badge(label, color, logo, logo_color)
+    return f"""<table>
+<tr>
+  <td colspan="4" align="center">
+    {badge}
+  </td>
+</tr>
+<tr>
+  <th align="center">◆</th>
+  <th align="left">Repository</th>
+  <th align="center">Description</th>
+  <th align="center">Link</th>
+</tr>
+{rows}
+</table>"""
+
+
+def build_section(own_repos, fork_repos):
+    total = len(own_repos) + len(fork_repos)
+
+    # Group own repos by language module
+    groups: dict[str, list] = {}
+    for repo in own_repos:
+        lang = repo.get("language") or "OTHER"
+        info = LANG_MAP.get(lang)
+        module = info[0] if info else "OTHER"
+        groups.setdefault(module, []).append(repo)
+
+    # Build directory listing
+    dir_lines = []
+    for mod in MODULE_ORDER:
+        if mod in groups:
+            count = len(groups[mod])
+            dir_lines.append(
+                f"  drwx  [{mod.replace('%23', '#')}]"
+                f"{'.' * max(1, 18 - len(mod))} {count} {'entries' if count > 1 else 'entry'}"
+            )
+    if fork_repos:
+        dir_lines.append(
+            f"  drwx  [IMPORTED]{'.' * 9} {len(fork_repos)} {'entries' if len(fork_repos) > 1 else 'entry'}  (forks)"
+        )
+
+    dir_block = "\n".join(dir_lines)
+    n_modules = len(groups) + (1 if fork_repos else 0)
+
     lines = [
         START_MARKER,
         "<!-- This section is auto-generated by .github/workflows/update-repos.yml -->",
-        f"<!-- Last scan: {len(repos)} repositories detected -->",
+        f"<!-- Last scan: {total} repositories detected -->",
+        "",
+        "<br/>",
+        "",
+        "```",
+        "THE_WORLD_MACHINE > ls -la ./projects/ --group-by-module",
+        "─────────────────────────────────────────────────────────────────────────",
+        f"  {total} entries found  ·  {n_modules} language modules  ·  Every commit is a step.",
+        "─────────────────────────────────────────────────────────────────────────",
+        dir_block,
+        "─────────────────────────────────────────────────────────────────────────",
+        "```",
         "",
         "<br/>",
         "",
@@ -74,11 +152,31 @@ def build_section(repos):
         "",
     ]
 
-    for repo in repos:
-        lines.append(build_card(repo["name"]))
+    # Emit tables in order
+    for mod in MODULE_ORDER:
+        if mod not in groups:
+            continue
+        info = LANG_MAP.get(
+            next((k for k, v in LANG_MAP.items() if v[0] == mod), "OTHER"),
+            (mod, "6940A7", "code", "E8DDF7")
+        )
+        _, color, logo, logo_color = info
+        lines.append(f"<!-- {'=' * 15} {mod.replace('%23', 'C#')} MODULE {'=' * 15} -->")
+        lines.append(module_table(mod, color, logo, logo_color, groups[mod]))
+        lines.append("")
+        lines.append("<br/>")
+        lines.append("")
+
+    # Forks table
+    if fork_repos:
+        lines.append(f"<!-- {'=' * 15} IMPORTED (FORKS) {'=' * 15} -->")
+        lines.append(module_table(
+            "IMPORTED_%2F_FORKS", "2A1A3E", "git", "9A85B8",
+            fork_repos, is_fork=True
+        ))
+        lines.append("")
 
     lines.extend([
-        "",
         "</div>",
         END_MARKER,
     ])
@@ -87,9 +185,9 @@ def build_section(repos):
 
 
 def main():
-    readme_path = os.path.join(os.path.dirname(__file__), "..", "..", "README.md")
-    readme_path = os.path.normpath(readme_path)
-
+    readme_path = os.path.normpath(
+        os.path.join(os.path.dirname(__file__), "..", "..", "README.md")
+    )
     if not os.path.exists(readme_path):
         print(f"ERROR: README.md not found at {readme_path}")
         sys.exit(1)
@@ -97,22 +195,14 @@ def main():
     with open(readme_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    # Check markers exist
     if START_MARKER not in content or END_MARKER not in content:
         print("ERROR: AUTO-REPOS markers not found in README.md")
         sys.exit(1)
 
-    # Fetch repos
-    repos = fetch_repos()
-    print(f"Found {len(repos)} repos (excluding profile repo)")
-    for r in repos:
-        tag = " (fork)" if r.get("fork") else ""
-        print(f"  ◆ {r['name']} [{r.get('language', 'N/A')}]{tag}")
+    own_repos, fork_repos = fetch_repos()
+    print(f"Own repos: {len(own_repos)}  Forks: {len(fork_repos)}")
 
-    # Build new section
-    new_section = build_section(repos)
-
-    # Replace between markers
+    new_section = build_section(own_repos, fork_repos)
     pattern = re.escape(START_MARKER) + r".*?" + re.escape(END_MARKER)
     new_content = re.sub(pattern, new_section, content, flags=re.DOTALL)
 
@@ -122,8 +212,7 @@ def main():
 
     with open(readme_path, "w", encoding="utf-8") as f:
         f.write(new_content)
-
-    print(f"README.md updated with {len(repos)} repository cards.")
+    print(f"README.md updated — {len(own_repos) + len(fork_repos)} repos in organized tables.")
 
 
 if __name__ == "__main__":
