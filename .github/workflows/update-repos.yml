@@ -1,0 +1,51 @@
+# ═══════════════════════════════════════════════════════════════
+#  THE WORLD MACHINE — Repository Auto-Scanner
+#
+#  Automatically updates the PROJECTS section in README.md
+#  whenever a new repo is created, or on a weekly schedule.
+#
+#  Keeps the TWM visual theme on all pin cards.
+# ═══════════════════════════════════════════════════════════════
+
+name: "🔄 Update README Repos"
+
+on:
+  # Runs when you create or delete a public repo
+  repository_dispatch:
+    types: [update-readme]
+
+  # Weekly scan (Mondays at 06:00 UTC)
+  schedule:
+    - cron: "0 6 * * 1"
+
+  # Manual trigger
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-repos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run repo scanner
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python .github/scripts/update-repos.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git diff --quiet README.md && exit 0
+          git add README.md
+          git commit -m "THE_WORLD_MACHINE > scan --update-projects ◆"
+          git push
