@@ -233,13 +233,13 @@ THE_WORLD_MACHINE > ls -la ./projects/
 ```
 THE_WORLD_MACHINE > ls -la ./projects/ --group-by-module
 ─────────────────────────────────────────────────────────────────────────
-  21 entries found  ·  6 language modules  ·  Every commit is a step.
+  21 entries found  ·  5 language modules  ·  Every commit is a step.
 ─────────────────────────────────────────────────────────────────────────
-  drwx  [JAVA]        4 entries
-  drwx  [PYTHON]      7 entries
-  drwx  [WEB]         6 entries
-  drwx  [C#]          1 entry
-  drwx  [IMPORTED]    3 entries  (forks)
+  drwx  [JAVA].............. 3 entries
+  drwx  [PYTHON]............ 7 entries
+  drwx  [WEB / JS / TS]..... 7 entries
+  drwx  [C#].............. 1 entry
+  drwx  [IMPORTED]......... 3 entries  (forks)
 ─────────────────────────────────────────────────────────────────────────
 ```
 
@@ -247,7 +247,7 @@ THE_WORLD_MACHINE > ls -la ./projects/ --group-by-module
 
 <div align="center">
 
-<!-- ═══════════════════ JAVA MODULE ═══════════════════ -->
+<!-- =============== JAVA MODULE =============== -->
 <table>
 <tr>
   <td colspan="4" align="center">
@@ -263,32 +263,26 @@ THE_WORLD_MACHINE > ls -la ./projects/ --group-by-module
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>DiagnosticoCelular</b></td>
-  <td><sub>Mobile device diagnostics system</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/DiagnosticoCelular"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>BlogDeNotasJava</b></td>
-  <td><sub>Notes blog application in Java</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/BlogDeNotasJava"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>Parqueadero</b></td>
-  <td><sub>Parking lot management system</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/Parqueadero"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
-</tr>
-<tr>
-  <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
-  <td><b>curso-java</b></td>
-  <td><sub>Java course structured exercises</sub></td>
-  <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/curso-java"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 </table>
 
 <br/>
 
-<!-- ═══════════════════ PYTHON MODULE ═══════════════════ -->
+<!-- =============== PYTHON MODULE =============== -->
 <table>
 <tr>
   <td colspan="4" align="center">
@@ -304,50 +298,50 @@ THE_WORLD_MACHINE > ls -la ./projects/ --group-by-module
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>GeneradorDeQR</b></td>
-  <td><sub>QR code generator tool</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/GeneradorDeQR"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>GeneradorDeContrase-as</b></td>
-  <td><sub>Secure password generator</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/GeneradorDeContrase-as"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>BlogDeNotas</b></td>
-  <td><sub>Notes blog application in Python</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/BlogDeNotas"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>GestionReservar</b></td>
-  <td><sub>Reservation management system</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/GestionReservar"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>GestionProductos</b></td>
-  <td><sub>Product catalog management system</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/GestionProductos"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>calculadora-tkinter</b></td>
-  <td><sub>GUI calculator built with Tkinter</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/calculadora-tkinter"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>repo-uno</b></td>
-  <td><sub>First repository created on GitHub</sub></td>
+  <td><sub>Primer repo creado en GitHub</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/repo-uno"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 </table>
 
 <br/>
 
-<!-- ═══════════════════ WEB MODULE ═══════════════════ -->
+<!-- =============== WEB / JS / TS MODULE =============== -->
 <table>
 <tr>
   <td colspan="4" align="center">
@@ -363,44 +357,50 @@ THE_WORLD_MACHINE > ls -la ./projects/ --group-by-module
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>computacion-cliente</b></td>
-  <td><sub>Client-side computing exercises</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/computacion-cliente"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
+  <td><b>curso-java</b></td>
+  <td><sub>No description provided</sub></td>
+  <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/curso-java"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
+</tr>
+<tr>
+  <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>AcortadorUrls</b></td>
-  <td><sub>URL shortener web application</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/AcortadorUrls"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>TareaCrud</b></td>
-  <td><sub>Task manager with CRUD operations</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/TareaCrud"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>usercrudexercise</b></td>
-  <td><sub>User CRUD exercise in the web</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/usercrudexercise"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>paginaLW</b></td>
-  <td><sub>LW promotional web page</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/paginaLW"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>Lenguajes-web</b></td>
-  <td><sub>Web languages practice exercises</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/Lenguajes-web"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 </table>
 
 <br/>
 
-<!-- ═══════════════════ C# MODULE ═══════════════════ -->
+<!-- =============== CC# MODULE =============== -->
 <table>
 <tr>
   <td colspan="4" align="center">
@@ -416,14 +416,14 @@ THE_WORLD_MACHINE > ls -la ./projects/ --group-by-module
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder.png" width="20"/></td>
   <td><b>EjerciciosDeC-</b></td>
-  <td><sub>Varied C# programming exercises</sub></td>
+  <td><sub>Ejercicios variados de C#</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/EjerciciosDeC-"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 </table>
 
 <br/>
 
-<!-- ═══════════════════ IMPORTED (FORKS) ═══════════════════ -->
+<!-- =============== IMPORTED (FORKS) =============== -->
 <table>
 <tr>
   <td colspan="4" align="center">
@@ -438,21 +438,21 @@ THE_WORLD_MACHINE > ls -la ./projects/ --group-by-module
 </tr>
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder-docs.png" width="20"/></td>
-  <td><b>MorazulFragancias</b></td>
-  <td><sub>Inventory &amp; landing page for a fragrance store</sub></td>
-  <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/MorazulFragancias"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
-</tr>
-<tr>
-  <td align="center"><img src="./assets/twm/icons/folder-docs.png" width="20"/></td>
   <td><b>Agroguard</b></td>
-  <td><sub>Agricultural data assistant with automation</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/Agroguard"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 <tr>
   <td align="center"><img src="./assets/twm/icons/folder-docs.png" width="20"/></td>
   <td><b>sistema-cafe</b></td>
-  <td><sub>Coffee system management fork</sub></td>
+  <td><sub>No description provided</sub></td>
   <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/sistema-cafe"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
+</tr>
+<tr>
+  <td align="center"><img src="./assets/twm/icons/folder-docs.png" width="20"/></td>
+  <td><b>MorazulFragancias</b></td>
+  <td><sub>Sistema de control de inventario y Landing publicitario para el emprendimiento MorazulFrag</sub></td>
+  <td align="center"><a href="https://github.com/PabloTrujilloArtunduaga/MorazulFragancias"><img src="https://img.shields.io/badge/view-6940A7?style=flat-square&labelColor=08050D" /></a></td>
 </tr>
 </table>
 
